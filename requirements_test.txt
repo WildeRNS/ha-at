@@ -14,6 +14,5 @@
 #
 # Install with: uv pip install -r requirements_test.txt
 
-# Testing utilities for Home Assistant custom components
-# Provides additional fixtures and utilities specifically for custom component testing
+# Test fixtures for custom integrations; 0.13.375 matches the 2026.10 minimum in hacs.json
 pytest-homeassistant-custom-component==0.13.375
