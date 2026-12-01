@@ -4,7 +4,7 @@ name: Translation triage
 # it checks out the default branch only and treats the uploaded report as untrusted data.
 on: # zizmor: ignore[dangerous-triggers] - never checks out or runs pull request code; the artifact is validated
   workflow_run:
-    workflows: [Translations]
+    workflows: [Translations, Translation review]
     types: [completed]
   schedule:
     - cron: "17 6 * * *"
@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read # read the default branch and the maintainer list
-      pull-requests: read # reviews, files and head commit
+      pull-requests: write # reviews, files and head commit
       issues: write # labels and the report comment
       actions: read # download the report artifact
     steps:
@@ -34,10 +34,10 @@ jobs:
           persist-credentials: false
 
       - name: Set up mise
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
         with:
           # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-          version: "2026.11.8"
+          version: "2026.11.12"
 
       - name: Download the report
         id: download
@@ -66,12 +66,12 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-daily
       cancel-in-progress: false
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request_review')
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read # read the default branch and the maintainer list
-      pull-requests: read # reviews, files and head commit
+      pull-requests: write # reviews, files and head commit
       issues: write # labels and the report comment
     steps:
       - name: Checkout the default branch
@@ -81,10 +81,10 @@ jobs:
           persist-credentials: false
 
       - name: Set up mise
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
         with:
           # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-          version: "2026.11.8"
+          version: "2026.11.12"
 
       - name: Triage
         env:

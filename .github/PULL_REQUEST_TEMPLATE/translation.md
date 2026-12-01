@@ -1,3 +1,5 @@
+> **Reviewing as a native speaker?** Approve and put the line `Native speaker review: <code>` in your review. Steps: [Reviewing as a native speaker](https://github.com/wonderslug/ha-at/blob/main/docs/user/TRANSLATING.md#reviewing-as-a-native-speaker).
+
 ## Language
 
 <!-- The language code, for example `de` or `pt-BR`. -->
@@ -32,5 +34,6 @@ Details:
 ## Checklist
 
 - [ ] I read [Translating Scheduled Jobs](https://github.com/wonderslug/ha-at/blob/main/docs/user/TRANSLATING.md)
+- [ ] I changed only my language's files, and did not edit `docs/user/TRANSLATING.md` or any other file
 - [ ] I left out keys I did not translate instead of copying the English text
 - [ ] I accurately described the extent of human review, automated testing, and real-world testing
