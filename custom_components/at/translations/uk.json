@@ -154,10 +154,23 @@
   "entity": {
     "sensor": {
       "next_job": {
-        "name": "Наступне завдання"
+        "name": "Наступне завдання",
+        "state_attributes": {
+          "job_id": {
+            "name": "ID завдання"
+          },
+          "summary": {
+            "name": "Опис"
+          }
+        }
       },
       "pending_jobs": {
-        "name": "Заплановані завдання"
+        "name": "Заплановані завдання",
+        "state_attributes": {
+          "jobs": {
+            "name": "Завдання"
+          }
+        }
       }
     }
   },
